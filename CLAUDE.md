@@ -61,8 +61,15 @@ quarta semana: 21 dias. Nessas datas saem **dois** episódios, o do santo (`text
 - O livro traz erratas nas remissões, mantidas no texto (ex.: sábado segundo, evangelho do filho pródigo "cap. 17 de san
   Mateo", que é Lc 15). Para o áudio, corrigir em `textos/` e anotar em `revisoes.md`.
 - Sem `textos/` do dia móvel, sai só o episódio do santo. Os outros
-  tomos das Domínicas são preparados em chats próprios; `scripts/moveis.py` ainda só conhece os dias do tomo II. Para ligar um
+  tomos das Domínicas são preparados em chats próprios; `scripts/moveis.py` conhece os dias dos tomos II e III. Para ligar um
   tomo ao podcast, acrescentar os dias em DIAS (nome do arquivo → distância até a Páscoa, título).
+
+### Semana da Paixão e Semana Santa (tomo III das Domínicas)
+Ed. Madrid, 1804: 14 dias, `pasion-domingo` a `semana-santa-sabado` (em 2027: 14/03 a 27/03). Mesmas regras da seção acima.
+- Imagens: https://sursum-catolico.github.io/biblioteca/dominicas-3-semana-santa/revisar/ . Linha 1 = "DIA DE CUARESMA".
+- Ramos (`semana-santa-domingo`) traz antes a introdução à Semana Santa do livro. Ramos, terça, quarta e Sexta-feira Santa
+  trazem a Paixão inteira, em latim e castelhano: são os textos mais longos.
+- Na Sexta-feira da Paixão há duas orações (a da festa das Dores e a da féria).
 
 ## Virada de mês
 Se faltar `fontes/MM/` (ou o EPUB) do mês seguinte, não inventar texto: anotar em `revisoes.md` e parar.

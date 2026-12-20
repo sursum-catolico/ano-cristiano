@@ -17,6 +17,12 @@ ORDINAL = {2: 'segundo', 3: 'tercero', 4: 'cuarto'}
 DIAS = {f'cuaresma-{n}-{SEMANA[d]}': (-35 + 7 * (n - 2) + d, f'{NOMES[d]} {ORDINAL[n]} de Cuaresma')
         for n in ORDINAL for d in range(7)}
 
+# Tomo III: do Domingo da Paixão (14 dias antes da Páscoa) ao Sábado santo.
+DIAS.update({f'pasion-{SEMANA[d]}': (-14 + d, 'Domingo de Pasión' if d == 0 else f'{NOMES[d]} de la semana de Pasión')
+             for d in range(7)})
+DIAS.update({f'semana-santa-{SEMANA[d]}': (-7 + d, 'Domingo de Ramos' if d == 0 else f'{NOMES[d]} Santo')
+             for d in range(7)})
+
 
 def pascoa(ano):
     """Domingo de Páscoa no calendário gregoriano (algoritmo de Meeus)."""
