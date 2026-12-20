@@ -5,6 +5,8 @@ dias.json guarda o endereço de cada dia: depois de publicado, ele não muda, me
 """
 import html, json, os, re, shutil, unicodedata
 
+import moveis
+
 e = html.escape
 CSS = ('body{font-family:Georgia,serif;max-width:680px;margin:2rem auto;padding:0 1.1rem;color:#222;background:#fbf8f1;line-height:1.6}'
        'h1,h2{font-weight:normal;color:#7a1e1e}h1{font-size:1.6rem;line-height:1.25}h2{font-size:1.2rem;margin-top:2rem}a{color:#7a1e1e}'
@@ -55,15 +57,15 @@ def preparar(raiz, meses):
     for nome in sorted(os.listdir(os.path.join(raiz, 'fiel'))):
         k = nome[:-4]
         voz = os.path.join(raiz, 'textos', nome)
-        if not re.fullmatch(r'\d\d-\d\d\.txt', nome) or not os.path.exists(voz):
+        if not (re.fullmatch(r'\d\d-\d\d\.txt', nome) or k in moveis.DIAS) or not os.path.exists(voz):
             continue
         fiel, fala = paragrafos(os.path.join(raiz, 'fiel', nome)), paragrafos(voz)
         if len(fiel) < 3 or len(fala) < 2:
             continue
         santo = fala[1].lstrip('# ').rstrip('.')
-        fixos.setdefault(k, f'{k}-{slug(santo)}')
+        fixos.setdefault(k, k if k in moveis.DIAS else f'{k}-{slug(santo)}')
         dias[k] = {'slug': fixos[k], 'santo': santo, 'fiel': fiel, 'meditacao': meditacao(fala),
-                   'data': f'{int(k[3:])} de {meses[int(k[:2]) - 1]}'}
+                   'data': 'Cuaresma' if k in moveis.DIAS else f'{int(k[3:])} de {meses[int(k[:2]) - 1]}'}
     json.dump(dict(sorted(fixos.items())), open(arq, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     return dias
 
@@ -71,7 +73,7 @@ def preparar(raiz, meses):
 def escrever(raiz, site, dias, eps, audio_url, topo, rodape, css_topo, plataformas):
     ultimo = {}
     for ep in sorted(eps, key=lambda x: x['data']):     # o mesmo dia em outro ano: vale o mais recente
-        ultimo[ep['data'][5:]] = ep
+        ultimo[ep.get('movel') or ep['data'][5:]] = ep
     pasta = os.path.join(raiz, 'dia')
     shutil.rmtree(pasta, ignore_errors=True)
     chaves = list(dias)
@@ -83,7 +85,7 @@ def escrever(raiz, site, dias, eps, audio_url, topo, rodape, css_topo, plataform
         desc = f'{d["data"]}: {d["santo"]}. Vida o fiesta del día, misa, {med} y propósitos, del Año Cristiano del P. Juan Croisset.'
         audio = (f'<p class="dur">Escuchar el episodio ({round(ep["duracao"] / 60)} min)</p>'
                  f'<audio controls preload="none" src="{e(audio_url(ep))}"></audio>') if ep else \
-            f'<p class="dur">El audio de este día sale el {d["data"]}.</p>'
+            f'<p class="dur">El audio de este día sale {"en Cuaresma" if k in moveis.DIAS else "el " + d["data"]}.</p>'
         links = ' · '.join([f'<a href="{e(p["url"])}">{e(p["nome"])}</a>' for p in plataformas]
                            + ['<a href="../../">Todos los episodios</a>'])
         viz = ''

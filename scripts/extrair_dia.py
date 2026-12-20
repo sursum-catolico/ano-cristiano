@@ -2,11 +2,15 @@
 
 Uso:  python scripts/extrair_dia.py MM DD        ex.: python scripts/extrair_dia.py 01 6
       (procura fontes/MM/DD.txt; se não houver, o EPUB fontes/MM-*.epub)
+      python scripts/extrair_dia.py cuaresma-2-domingo   dia móvel (ver moveis.py): fontes/moveis/
       python scripts/extrair_dia.py arquivo.epub DD   (forma antiga)
 """
 import glob, html, re, sys, zipfile
 
 sys.stdout.reconfigure(encoding='utf-8')
+if len(sys.argv) == 2:
+    print(open(f'fontes/moveis/{sys.argv[1]}.txt', encoding='utf-8').read().rstrip())
+    sys.exit()
 a, dia = sys.argv[1], int(sys.argv[2])
 
 if a.endswith('.epub'):

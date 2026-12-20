@@ -40,7 +40,7 @@ jobs:
           mud = subprocess.run(['git', 'diff', '--name-only', 'HEAD~1', 'HEAD', '--', 'textos'], capture_output=True, text=True).stdout.split()
           mmdd = {f.split('/')[-1][:-4] for f in mud}
           eps = json.load(open('episodios.json'))
-          print('lista=' + ' '.join(e['data'] for e in eps if e['data'][5:] in mmdd))
+          print('lista=' + ' '.join(sorted({e['data'] for e in eps if (e.get('movel') or e['data'][5:]) in mmdd})))
           PY
       - name: Refazer
         if: steps.dias.outputs.lista != ''

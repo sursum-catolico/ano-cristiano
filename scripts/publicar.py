@@ -8,6 +8,9 @@ Uso manual:  python scripts/publicar.py                    -> hoje (horário de 
              python scripts/publicar.py --so-feed          -> só refaz feed.xml, index.html, dia/ e sitemap.xml
 Sem data, publica também, dos últimos 7 dias, os que tinham texto pronto mas ficaram sem episódio.
 
+Nos dias móveis (Quaresma: ver moveis.py), se houver textos/<nome do dia>.txt, sai também um segundo
+episódio, além do episódio do santo.
+
 Em textos/MM-DD.txt, as linhas que começam com '# ' são títulos de seção: viram capítulos
 (não são lidas com o '#').
 """
@@ -15,6 +18,7 @@ import asyncio, datetime as dt, html, json, os, re, subprocess, sys
 from email.utils import format_datetime
 from zoneinfo import ZoneInfo
 
+import moveis
 import paginas
 
 REPO = os.environ.get('GITHUB_REPOSITORY', 'sursum-catolico/ano-cristiano')
@@ -144,9 +148,15 @@ def gravar_mp3(som, mp3):
                    input=som.tobytes(), check=True, capture_output=True)
 
 
-def gerar_audio(data, texto, mp3):
+def chave_ep(e):
+    """Identificador do episódio: a data e, nos dias móveis, também o nome do dia."""
+    return e['data'] + (f'-{e["movel"]}' if e.get('movel') else '')
+
+
+def gerar_audio(data, texto, mp3, movel=None):
     import numpy as np
-    abertura = f'Año Cristiano, del padre Juan Croisset. {data.day} de {MESES[data.month - 1]}. {AVISO}'
+    quando = moveis.titulo(movel) if movel else f'{data.day} de {MESES[data.month - 1]}'
+    abertura = f'Año Cristiano, del padre Juan Croisset. {quando}. {AVISO}'
     titulos = {p[2:].strip() for p in texto.split('\n\n') if p.startswith('# ')} | {abertura}
     partes, capitulos, cues, n = [], [], [], 0      # n = amostras já montadas
     for k, (titulo, ps) in enumerate(secoes(texto, abertura)):
@@ -183,7 +193,7 @@ def gerar_audio(data, texto, mp3):
     tags.save(mp3, v2_version=3)
 
     # transcrição WebVTT e capítulos JSON (Podcasting 2.0), servidos pelo GitHub Pages
-    chave = data.isoformat()
+    chave = data.isoformat() + (f'-{movel}' if movel else '')
     os.makedirs(os.path.join(RAIZ, 'transcricoes'), exist_ok=True)
     os.makedirs(os.path.join(RAIZ, 'capitulos'), exist_ok=True)
     vtt = ['WEBVTT', '']
@@ -196,11 +206,18 @@ def gerar_audio(data, texto, mp3):
 
 
 def publicar_dia(data, eps, refazer=False):
-    chave = data.isoformat()
-    ja = [e for e in eps if e['data'] == chave]
+    publicar_um(data, eps, refazer)
+    movel = moveis.do_dia(data)
+    if movel:
+        publicar_um(data, eps, refazer, movel)
+
+
+def publicar_um(data, eps, refazer=False, movel=None):
+    chave = data.isoformat() + (f'-{movel}' if movel else '')
+    ja = [e for e in eps if chave_ep(e) == chave]
     if ja and not refazer:
         print(chave, 'já publicado'); return False
-    arq = os.path.join(RAIZ, 'textos', f'{data.month:02d}-{data.day:02d}.txt')
+    arq = os.path.join(RAIZ, 'textos', f'{movel or data.strftime("%m-%d")}.txt')
     if not os.path.exists(arq):
         print(chave, 'sem texto pronto em', os.path.relpath(arq, RAIZ)); return False
     texto = open(arq, encoding='utf-8').read()
@@ -208,15 +225,15 @@ def publicar_dia(data, eps, refazer=False):
     santo = paras[1].lstrip('# ').rstrip('.') if len(paras) > 1 else ''
 
     mp3 = f'/tmp/{chave}.mp3'
-    dur, capitulos = gerar_audio(data, texto, mp3)
+    dur, capitulos = gerar_audio(data, texto, mp3, movel)
     if sh('gh', 'release', 'view', TAG, check=False).returncode != 0:
         sh('gh', 'release', 'create', TAG, '--title', 'Episódios',
            '--notes', 'Arquivos de áudio do podcast. O feed é ' + SITE + '/feed.xml')
     sh('gh', 'release', 'upload', TAG, mp3, '--clobber')
     for e in ja:
         eps.remove(e)
-    eps.append({'data': chave,
-                'titulo': f'{data.day} de {MESES[data.month - 1]} — {santo}',
+    eps.append({'data': data.isoformat(), **({'movel': movel} if movel else {}),
+                'titulo': moveis.titulo(movel) if movel else f'{data.day} de {MESES[data.month - 1]} — {santo}',
                 'url': f'https://github.com/{REPO}/releases/download/{TAG}/{chave}.mp3',
                 'bytes': os.path.getsize(mp3), 'duracao': dur,
                 'capitulos': [[c['startTime'], c['title']] for c in capitulos],
@@ -245,34 +262,35 @@ def rodape():
 
 
 def escrever_feed(eps):
-    eps = sorted(eps, key=lambda e: e['data'], reverse=True)
+    eps = sorted(eps, key=chave_ep, reverse=True)
     dono = CONF.get('email', '').strip()
     dias = paginas.preparar(RAIZ, MESES)
 
     def pagina_dia(e):
-        d = dias.get(e['data'][5:])
+        d = dias.get(e.get('movel') or e['data'][5:])
         return f'dia/{d["slug"]}/' if d else f'texto.html?d={e["data"]}'
 
     itens = []
     for e in eps:
         d = dt.date.fromisoformat(e['data'])
-        quando = dt.datetime(d.year, d.month, d.day, 5, 0, tzinfo=TZ)
+        chave = chave_ep(e)
+        quando = dt.datetime(d.year, d.month, d.day, 5, 30 if e.get('movel') else 0, tzinfo=TZ)
         caps = e.get('capitulos', [])
         indice = ''.join(f'{hms(t)} {html.escape(c)}<br/>' for t, c in caps)
-        desc = ('<p>Año Cristiano del P. Juan Croisset: vida del santo, misa del día, meditación, '
+        desc = (f'<p>Año Cristiano del P. Juan Croisset: {"historia del oficio" if e.get("movel") else "vida del santo"}, misa del día, meditación, '
                 f'jaculatorias y propósitos. {AVISO}</p><p>{indice}</p><p><a href="{SITE}/{pagina_dia(e)}">'
                 'Leer el texto del día</a></p>')
         extra = ''
-        if os.path.exists(os.path.join(RAIZ, 'transcricoes', f'{e["data"]}.vtt')):
-            extra += f'\n      <podcast:transcript url="{SITE}/transcricoes/{e["data"]}.vtt" type="text/vtt" language="es"/>'
-        if os.path.exists(os.path.join(RAIZ, 'capitulos', f'{e["data"]}.json')):
-            extra += f'\n      <podcast:chapters url="{SITE}/capitulos/{e["data"]}.json" type="application/json+chapters"/>'
+        if os.path.exists(os.path.join(RAIZ, 'transcricoes', f'{chave}.vtt')):
+            extra += f'\n      <podcast:transcript url="{SITE}/transcricoes/{chave}.vtt" type="text/vtt" language="es"/>'
+        if os.path.exists(os.path.join(RAIZ, 'capitulos', f'{chave}.json')):
+            extra += f'\n      <podcast:chapters url="{SITE}/capitulos/{chave}.json" type="application/json+chapters"/>'
         url = e['url'] + (f'?v={e["versao"]}' if e.get('versao', 1) > 1 else '')
         itens.append(f'''    <item>
       <title>{html.escape(e['titulo'])}</title>
       <description><![CDATA[{desc}]]></description>
       <enclosure url="{html.escape(url)}" length="{e['bytes']}" type="audio/mpeg"/>
-      <guid isPermaLink="false">{e['data']}</guid>
+      <guid isPermaLink="false">{chave}</guid>
       <pubDate>{format_datetime(quando)}</pubDate>
       <itunes:duration>{hms(e['duracao'])}</itunes:duration>
       <itunes:episodeType>full</itunes:episodeType>{extra}

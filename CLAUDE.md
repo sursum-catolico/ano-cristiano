@@ -48,6 +48,20 @@ lido dia a dia como podcast. Responda ao Fernando em português.
 
 Referência de qualidade: `fiel/12-13.txt` e `textos/12-13.txt` (Santa Lucía), revisados à mão.
 
+## Dias móveis (Quaresma): segundo episódio do dia
+O tomo II das Domínicas (Croisset, trad. Castellot, ed. Madrid, 1818) vai do segundo domingo da Quaresma ao sábado da
+quarta semana: 21 dias. Nessas datas saem **dois** episódios, o do santo (`textos/MM-DD.txt`) e o da Quaresma.
+- `python scripts/moveis.py 2027` mostra a data de cada dia (em 2027: 21/02 a 13/03). Ao preparar os textos da semana,
+  conferir se há dias móveis nela e preparar também esses.
+- Texto de origem: `python scripts/extrair_dia.py cuaresma-2-domingo` (lê `fontes/moveis/`). O OCR é melhor que o dos meses e
+  as duas colunas já vêm separadas, latim primeiro. Algumas páginas têm letras do verso misturadas: conferir na imagem, em
+  https://sursum-catolico.github.io/biblioteca/ano-cristiano-dominicas-2/revisar/ .
+- Salvar `fiel/cuaresma-2-domingo.txt` e `textos/cuaresma-2-domingo.txt`, pelas mesmas regras dos outros dias. Linha 1 =
+  "DIA DE CUARESMA"; linha 2 = nome do dia, em maiúsculas ("DOMINGO SEGUNDO DE CUARESMA").
+- O livro traz erratas nas remissões, mantidas no texto (ex.: sábado segundo, evangelho do filho pródigo "cap. 17 de san
+  Mateo", que é Lc 15). Para o áudio, corrigir em `textos/` e anotar em `revisoes.md`.
+- Sem `textos/` do dia móvel, sai só o episódio do santo. Faltam o tomo I (até o primeiro domingo da Quaresma), o III e o IV.
+
 ## Virada de mês
 Se faltar `fontes/MM/` (ou o EPUB) do mês seguinte, não inventar texto: anotar em `revisoes.md` e parar.
 Para um volume novo: pôr o PDF em `pdfs/MM-mes.pdf`, rodar o workflow "OCR dos volumes" (aba Actions) e,
