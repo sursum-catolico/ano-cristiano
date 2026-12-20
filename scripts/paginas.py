@@ -65,7 +65,7 @@ def preparar(raiz, meses):
         santo = fala[1].lstrip('# ').rstrip('.')
         fixos.setdefault(k, k if k in moveis.DIAS else f'{k}-{slug(santo)}')
         dias[k] = {'slug': fixos[k], 'santo': santo, 'fiel': fiel, 'meditacao': meditacao(fala),
-                   'data': 'Cuaresma' if k in moveis.DIAS else f'{int(k[3:])} de {meses[int(k[:2]) - 1]}'}
+                   'data': moveis.tempo(k) if k in moveis.DIAS else f'{int(k[3:])} de {meses[int(k[:2]) - 1]}'}
     json.dump(dict(sorted(fixos.items())), open(arq, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     return dias
 
@@ -85,7 +85,7 @@ def escrever(raiz, site, dias, eps, audio_url, topo, rodape, css_topo, plataform
         desc = f'{d["data"]}: {d["santo"]}. Vida o fiesta del día, misa, {med} y propósitos, del Año Cristiano del P. Juan Croisset.'
         audio = (f'<p class="dur">Escuchar el episodio ({round(ep["duracao"] / 60)} min)</p>'
                  f'<audio controls preload="none" src="{e(audio_url(ep))}"></audio>') if ep else \
-            f'<p class="dur">El audio de este día sale {"en Cuaresma" if k in moveis.DIAS else "el " + d["data"]}.</p>'
+            f'<p class="dur">El audio de este día sale {("el día de la fiesta" if k in moveis.TOMO4 else "en Cuaresma") if k in moveis.DIAS else "el " + d["data"]}.</p>'
         links = ' · '.join([f'<a href="{e(p["url"])}">{e(p["nome"])}</a>' for p in plataformas]
                            + ['<a href="../../">Todos los episodios</a>'])
         viz = ''

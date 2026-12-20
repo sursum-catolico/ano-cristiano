@@ -23,6 +23,29 @@ DIAS.update({f'pasion-{SEMANA[d]}': (-14 + d, 'Domingo de Pasión' if d == 0 els
 DIAS.update({f'semana-santa-{SEMANA[d]}': (-7 + d, 'Domingo de Ramos' if d == 0 else f'{NOMES[d]} Santo')
              for d in range(7)})
 
+# Tomo IV: do domingo de Páscoa à oitava do Corpus.
+TOMO4 = {
+    'pascua-domingo': (0, 'Domingo de Resurrección'),
+    'pascua-lunes': (1, 'Lunes de Pascua'),
+    'pascua-martes': (2, 'Martes de Pascua'),
+    'quasimodo': (7, 'Domingo de Quasimodo'),
+    'pascua-2-domingo': (14, 'Segundo domingo después de Pascua'),
+    'pascua-3-domingo': (21, 'Tercer domingo después de Pascua'),
+    'pascua-4-domingo': (28, 'Cuarto domingo después de Pascua'),
+    'pascua-5-domingo': (35, 'Quinto domingo después de Pascua'),
+    'rogaciones': (36, 'Las Rogaciones'),
+    'ascension': (39, 'La Ascensión del Señor'),
+    'ascension-domingo': (42, 'Domingo después de la Ascensión'),
+    'pentecostes-domingo': (49, 'Domingo de Pentecostés'),
+    'pentecostes-lunes': (50, 'Lunes de Pentecostés'),
+    'pentecostes-martes': (51, 'Martes de Pentecostés'),
+    'trinidad': (56, 'La Santísima Trinidad'),
+    'corpus': (60, 'Corpus Christi'),
+    'corpus-domingo': (63, 'Domingo dentro de la octava del Corpus'),
+    'corpus-octava': (67, 'La octava del Corpus'),
+}
+DIAS.update(TOMO4)
+
 
 def pascoa(ano):
     """Domingo de Páscoa no calendário gregoriano (algoritmo de Meeus)."""
@@ -38,6 +61,11 @@ def do_dia(data):
     """Nome do dia móvel que cai nesta data, ou None."""
     dist = (data - pascoa(data.year)).days
     return next((k for k, (d, _) in DIAS.items() if d == dist), None)
+
+
+def tempo(nome):
+    """Época do ano, para a página do dia."""
+    return 'Fiestas movibles' if nome in TOMO4 else 'Cuaresma'
 
 
 def titulo(nome):
