@@ -60,7 +60,9 @@ quarta semana: 21 dias. Nessas datas saem **dois** episódios, o do santo (`text
   "DIA DE CUARESMA"; linha 2 = nome do dia, em maiúsculas ("DOMINGO SEGUNDO DE CUARESMA").
 - O livro traz erratas nas remissões, mantidas no texto (ex.: sábado segundo, evangelho do filho pródigo "cap. 17 de san
   Mateo", que é Lc 15). Para o áudio, corrigir em `textos/` e anotar em `revisoes.md`.
-- Sem `textos/` do dia móvel, sai só o episódio do santo. Faltam o tomo I (até o primeiro domingo da Quaresma), o III e o IV.
+- Sem `textos/` do dia móvel, sai só o episódio do santo. Os outros
+  tomos das Domínicas são preparados em chats próprios; `scripts/moveis.py` ainda só conhece os dias do tomo II. Para ligar um
+  tomo ao podcast, acrescentar os dias em DIAS (nome do arquivo → distância até a Páscoa, título).
 
 ## Virada de mês
 Se faltar `fontes/MM/` (ou o EPUB) do mês seguinte, não inventar texto: anotar em `revisoes.md` e parar.
