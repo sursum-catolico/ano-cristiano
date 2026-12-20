@@ -48,37 +48,24 @@ lido dia a dia como podcast. Responda ao Fernando em português.
 
 Referência de qualidade: `fiel/12-13.txt` e `textos/12-13.txt` (Santa Lucía), revisados à mão.
 
-## Dias móveis (Quaresma): segundo episódio do dia
-O tomo II das Domínicas (Croisset, trad. Castellot, ed. Madrid, 1818) vai do segundo domingo da Quaresma ao sábado da
-quarta semana: 21 dias. Nessas datas saem **dois** episódios, o do santo (`textos/MM-DD.txt`) e o da Quaresma.
-- `python scripts/moveis.py 2027` mostra a data de cada dia (em 2027: 21/02 a 13/03). Ao preparar os textos da semana,
-  conferir se há dias móveis nela e preparar também esses.
-- Texto de origem: `python scripts/extrair_dia.py cuaresma-2-domingo` (lê `fontes/moveis/`). O OCR é melhor que o dos meses e
-  as duas colunas já vêm separadas, latim primeiro. Algumas páginas têm letras do verso misturadas: conferir na imagem, em
-  https://sursum-catolico.github.io/biblioteca/ano-cristiano-dominicas-2/revisar/ .
-- Salvar `fiel/cuaresma-2-domingo.txt` e `textos/cuaresma-2-domingo.txt`, pelas mesmas regras dos outros dias. Linha 1 =
-  "DIA DE CUARESMA"; linha 2 = nome do dia, em maiúsculas ("DOMINGO SEGUNDO DE CUARESMA").
-- O livro traz erratas nas remissões, mantidas no texto (ex.: sábado segundo, evangelho do filho pródigo "cap. 17 de san
-  Mateo", que é Lc 15). Para o áudio, corrigir em `textos/` e anotar em `revisoes.md`.
-- Sem `textos/` do dia móvel, sai só o episódio do santo. Os outros
-  tomos das Domínicas são preparados em chats próprios; `scripts/moveis.py` conhece os dias dos tomos II, III e IV. Para ligar um
-  tomo ao podcast, acrescentar os dias em DIAS (nome do arquivo → distância até a Páscoa, título).
-
-### Semana da Paixão e Semana Santa (tomo III das Domínicas)
-Ed. Madrid, 1804: 14 dias, `pasion-domingo` a `semana-santa-sabado` (em 2027: 14/03 a 27/03). Mesmas regras da seção acima.
-- Imagens: https://sursum-catolico.github.io/biblioteca/dominicas-3-semana-santa/revisar/ . Linha 1 = "DIA DE CUARESMA".
-- Ramos (`semana-santa-domingo`) traz antes a introdução à Semana Santa do livro. Ramos, terça, quarta e Sexta-feira Santa
-  trazem a Paixão inteira, em latim e castelhano: são os textos mais longos.
-- Na Sexta-feira da Paixão há duas orações (a da festa das Dores e a da féria).
-
-### Páscoa à Oitava do Corpus (tomo IV das Domínicas)
-Ed. Madrid, 1787: 18 festas, `pascua-domingo` a `corpus-octava` (em 2027: 28/03 a 03/06). Mesmas regras das seções acima.
-- Imagens: https://sursum-catolico.github.io/biblioteca/dominicas-4-resurreccion-corpus/revisar/ . Linha 1 = "DIA DE FIESTA MOVIBLE".
-- Ortografia de 1787 (Christo, quanto, dexa): manter em `fiel/`; em `textos/`, passar à atual (Cristo, cuanto, deja), porque
-  `preparar_fala.py` só cuida dos acentos.
-- O livro traz a epístola e o evangelho só em latim, sem tradução: no áudio eles ficam de fora.
-- `corpus-domingo`: faltam no escaneado as págs. 426 e 427 (há um aviso no lugar). `corpus-octava`: `[…]` marca um pedaço
-  encoberto. Não ler o aviso nem o sinal em voz alta.
+## Dias móveis (Domínicas): segundo episódio do dia
+Os textos de `fontes/moveis/` vêm das Domínicas do Croisset na tradução de D. José María Díaz Jiménez (Barcelona, Pons,
+1847), as mesmas publicadas na biblioteca (tomos II a IV; desde 20/12/2026, no lugar da tradução antiga de Castellot).
+Nesses dias saem **dois** episódios, o do santo (`textos/MM-DD.txt`) e o da festa móvel.
+- `python scripts/moveis.py 2027` mostra a data de cada dia. Ao preparar os textos da semana, conferir se há dias móveis
+  nela e preparar também esses.
+- Texto de origem: `python scripts/extrair_dia.py cuaresma-2-domingo` (lê `fontes/moveis/`). Latim (em itálico) antes do
+  castelhano; hinos verso por verso. Notas do livro aparecem como `[Nota del libro: …]`: não ler, ou ler só se fizer sentido.
+- Imagens para conferir: https://sursum-catolico.github.io/biblioteca/dominicas-2-cuaresma/revisar/ ,
+  …/dominicas-3-semana-santa/revisar/ e …/dominicas-4-resurreccion-corpus/revisar/ .
+- Salvar `fiel/<nome>.txt` e `textos/<nome>.txt`, pelas mesmas regras dos outros dias. Linha 1 = "DIA DE CUARESMA" (tomos
+  II e III) ou "DIA DE FIESTA MOVIBLE" (tomo IV); linha 2 = nome do dia, em maiúsculas.
+- Tomo II: faltam no escaneado de 1847 as págs. 187-190, 219-220, 231-234, 259-262 e 289-290; esses trechos vêm da
+  tradução de Castellot, entre `[Faltan las páginas …]` e `[Aquí vuelve la edicion de 1847.]`. Não ler os avisos.
+- A sexta-feira da Paixão traz também a festa das Dores (com hino e duas orações). Ramos, terça, quarta e Sexta-feira
+  Santa trazem a Paixão inteira, em latim e castelhano: são os textos mais longos. O Corpus traz hinos e a sequência.
+- O Patrocínio de S. José (que o livro põe no 3º domingo depois da Páscoa) ficou de fora: não está em `moveis.DIAS`.
+- Sem `textos/` do dia móvel, sai só o episódio do santo.
 
 ## Virada de mês
 Se faltar `fontes/MM/` (ou o EPUB) do mês seguinte, não inventar texto: anotar em `revisoes.md` e parar.
