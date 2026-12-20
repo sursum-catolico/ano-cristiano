@@ -16,6 +16,17 @@
     <itunes:type>episodic</itunes:type>
     <podcast:locked>yes</podcast:locked>
     <item>
+      <title>20 de diciembre — La conmemoración de los difuntos</title>
+      <description><![CDATA[<p>Año Cristiano del P. Juan Croisset: vida del santo, misa del día, meditación, jaculatorias y propósitos. Lectura en voz sintética.</p><p>00:00:00 La conmemoración de los difuntos<br/>00:09:07 Nota<br/>00:09:35 Reflexiones<br/>00:13:39 Meditación — Del sacramento de la extremaunción<br/>00:13:47 Punto primero<br/>00:16:40 Punto segundo<br/>00:20:03 Jaculatorias<br/>00:20:23 Propósitos<br/>00:22:30 Santo Domingo de Silos<br/>00:35:57 Martirologio romano<br/></p><p><a href="https://sursum-catolico.github.io/ano-cristiano/dia/12-20-la-conmemoracion-de-los-difuntos/">Leer el texto del día</a></p>]]></description>
+      <enclosure url="https://github.com/sursum-catolico/ano-cristiano/releases/download/episodios/2026-12-20.mp3" length="18248043" type="audio/mpeg"/>
+      <guid isPermaLink="false">2026-12-20</guid>
+      <pubDate>Sun, 20 Dec 2026 05:00:00 -0300</pubDate>
+      <itunes:duration>00:37:58</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+      <podcast:transcript url="https://sursum-catolico.github.io/ano-cristiano/transcricoes/2026-12-20.vtt" type="text/vtt" language="es"/>
+      <podcast:chapters url="https://sursum-catolico.github.io/ano-cristiano/capitulos/2026-12-20.json" type="application/json+chapters"/>
+    </item>
+    <item>
       <title>19 de diciembre — San Timoteo y santa Maura su mujer, mártires</title>
       <description><![CDATA[<p>Año Cristiano del P. Juan Croisset: vida del santo, misa del día, meditación, jaculatorias y propósitos. Lectura en voz sintética.</p><p>00:00:00 San Timoteo y santa Maura su mujer, mártires<br/>00:13:41 Martirologio romano<br/>00:16:31 Nota<br/>00:16:47 Reflexiones<br/>00:20:39 Meditación — Del estado de humillación de Jesucristo en su nacimiento<br/>00:20:47 Punto primero<br/>00:23:22 Punto Segundo<br/>00:25:56 Jaculatorias<br/>00:26:12 Propósitos<br/></p><p><a href="https://sursum-catolico.github.io/ano-cristiano/dia/12-19-san-timoteo-y-santa-maura-su-mujer/">Leer el texto del día</a></p>]]></description>
       <enclosure url="https://github.com/sursum-catolico/ano-cristiano/releases/download/episodios/2026-12-19.mp3?v=2" length="13659050" type="audio/mpeg"/>
