@@ -382,5 +382,51 @@
    ]
   ],
   "versao": 1
+ },
+ {
+  "data": "2026-12-21",
+  "titulo": "21 de diciembre — Santo Tomás, apóstol",
+  "url": "https://github.com/sursum-catolico/ano-cristiano/releases/download/episodios/2026-12-21.mp3",
+  "bytes": 15275247,
+  "duracao": 1907,
+  "capitulos": [
+   [
+    0.0,
+    "Santo Tomás, apóstol"
+   ],
+   [
+    1120.92,
+    "Martirologio romano"
+   ],
+   [
+    1281.58,
+    "Nota"
+   ],
+   [
+    1307.44,
+    "Reflexiones"
+   ],
+   [
+    1535.38,
+    "Meditación — Sobre la fe"
+   ],
+   [
+    1541.92,
+    "Punto primero"
+   ],
+   [
+    1684.55,
+    "Punto segundo"
+   ],
+   [
+    1807.28,
+    "Jaculatorias"
+   ],
+   [
+    1820.96,
+    "Propósitos"
+   ]
+  ],
+  "versao": 1
  }
 ]
