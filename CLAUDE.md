@@ -56,8 +56,12 @@ Nesses dias saem **dois** episódios, o do santo (`textos/MM-DD.txt`) e o da fes
   `navidad-domingo`, `epifania-N`, `septuagesima`, `sexagesima`, `quincuagesima`, `ceniza-*`, `cuaresma-1-*`), datas em
   `moveis.datas_tomo1`. Linha 1 do fiel = "DIA DE DOMINGO." (até Quincuagésima) ou "DIA DE CUARESMA." Modelo:
   `fiel/navidad-domingo.txt` e `textos/navidad-domingo.txt`. Imagens: …/biblioteca/dominicas-1-adviento-cuaresma/revisar/ .
-- O 1º domingo depois da Epifania não tem texto aqui: o livro o põe em 9/1 (`textos/01-09.txt`, "dominica infraoctava"). O
-  domingo entre 1 e 5/1 é "vacante" no livro. Nesses dias sai só o episódio do santo.
+- `epifania-1` (domingo dentro da oitava da Epifania, de 7 a 13/1): o livro o imprime no dia 9 de janeiro, mas diz que serve
+  para o dia em que cair o domingo. Em 26/12/2026 `fontes/01/09.txt` foi dividido: a domínica (história, missa, meditação,
+  propósitos) passou para `fontes/moveis/epifania-1.txt`; em 01-09 ficaram São Julião e Santa Basilissa e o martirológio,
+  sem missa nem meditação (não inventar). É OCR bruto da ed. de 1864 (imagem em `pdfs/01-enero.pdf`), não das Domínicas de
+  1847. Se refizer `fontes/01` com montar_mes.py, dividir de novo.
+- O domingo entre 1 e 5/1 é "vacante" no livro: sai só o episódio do santo.
 - O preparar_fala.py troca a grafia de 1847 com s por x (esplicar→explicar), "S. Pablo"→"san Pablo", e tira as referências
   entre parênteses. Latim no meio de um parágrafo espanhol continua tendo de sair à mão.
 - `python scripts/moveis.py 2027` mostra a data de cada dia. Ao preparar os textos da semana, conferir se há dias móveis

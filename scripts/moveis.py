@@ -53,6 +53,7 @@ TOMO1 = {
     'adviento-3': (None, 'Tercer domingo de Adviento'),
     'adviento-4': (None, 'Cuarto domingo de Adviento'),
     'navidad-domingo': (None, 'Domingo entre Navidad y la Epifanía'),
+    'epifania-1': (None, 'Domingo dentro de la octava de la Epifanía'),
     'epifania-2': (None, 'Segundo domingo después de la Epifanía'),
     'epifania-3': (None, 'Tercer domingo después de la Epifanía'),
     'epifania-4': (None, 'Cuarto domingo después de la Epifanía'),
@@ -86,7 +87,7 @@ def datas_tomo1(ano):
     """Datas, no ano civil, dos domingos do Advento, do Natal e depois da Epifania.
 
     O domingo entre o Natal e a Epifania é o que cai de 26 a 31/12; se o Natal for domingo, o livro o põe em 30/12.
-    O primeiro depois da Epifania não entra: o livro o traz no volume de janeiro, dia 9. Só valem os que vêm antes
+    O primeiro depois da Epifania vem do volume de janeiro (o livro o põe no dia 9). Só valem os que vêm antes
     da Septuagésima (os que sobram passam para o fim de Pentecostes, e não estão aqui)."""
     um = dt.timedelta(days=1)
     natal = dt.date(ano, 12, 25)
@@ -95,7 +96,7 @@ def datas_tomo1(ano):
     datas['navidad-domingo'] = natal + um * (5 if natal.isoweekday() == 7 else 7 - natal.isoweekday())
     reis = dt.date(ano, 1, 6)
     primeiro = reis + um * (7 - reis.isoweekday() % 7)           # primeiro domingo depois de 6/1
-    for n in range(2, 7):
+    for n in range(1, 7):
         d = primeiro + um * 7 * (n - 1)
         if d < pascoa(ano) - um * 63:
             datas[f'epifania-{n}'] = d
