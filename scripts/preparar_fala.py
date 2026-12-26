@@ -52,11 +52,12 @@ def acentuar(w):
     if low in MANTER or not re.fullmatch(r'[a-zñáéíóúü]+', low) or re.search('[áéíóú]', low): return w
     if re.search(r'[^áéíóú]*(ais|eis)$', low) and len(low) > 4 and low not in ('seis',):
         novo = re.sub(r'([ae])is$', lambda m: VOG[m[1]] + 'is', low)
-        if re.search(r'ie[sr]eis$', low): novo = re.sub(r'ie([sr])eis$', r'ié\1eis', low)   # hubieseis, pudiereis
+        if re.search(r'ie[sr][ea]is$', low): novo = low if low.endswith('ierais') else re.sub(r'ie([sr])eis$', r'ié\1eis', low)   # hubieseis, pudiereis
         elif low.endswith('iais') and z(low[:-4] + 'ía') >= 2: novo = low[:-4] + 'íais'       # habiais, querriais
         if w[0].islower() or z(novo) > 0:   # nome próprio (Gatinais) fica como está
             mudancas[w] = casar(w, novo); return mudancas[w]
         return w
+    if re.search('[cs]ion$', low): return casar(w, low[:-2] + 'ón')     # indevocion: rara demais para o dicionário
     base = z(low)
     cands = []
     for i, c in enumerate(low):
