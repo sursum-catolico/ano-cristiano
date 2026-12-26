@@ -85,7 +85,7 @@ def escrever(raiz, site, dias, eps, audio_url, topo, rodape, css_topo, plataform
         desc = f'{d["data"]}: {d["santo"]}. Vida o fiesta del día, misa, {med} y propósitos, del Año Cristiano del P. Juan Croisset.'
         audio = (f'<p class="dur">Escuchar el episodio ({round(ep["duracao"] / 60)} min)</p>'
                  f'<audio controls preload="none" src="{e(audio_url(ep))}"></audio>') if ep else \
-            f'<p class="dur">El audio de este día sale {("el día de la fiesta" if k in moveis.TOMO4 else "en Cuaresma") if k in moveis.DIAS else "el " + d["data"]}.</p>'
+            f'<p class="dur">El audio de este día sale {("el día de la fiesta" if k in moveis.TOMO4 else "ese domingo" if k in moveis.TOMO1 else "en Cuaresma") if k in moveis.DIAS else "el " + d["data"]}.</p>'
         links = ' · '.join([f'<a href="{e(p["url"])}">{e(p["nome"])}</a>' for p in plataformas]
                            + ['<a href="../../">Todos los episodios</a>'])
         viz = ''

@@ -12,7 +12,7 @@ SEMANA = ['domingo', 'lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabad
 NOMES = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado']
 ORDINAL = {2: 'segundo', 3: 'tercero', 4: 'cuarto'}
 
-# nome do arquivo -> (dias em relação à Páscoa, título)
+# nome do arquivo -> (dias em relação à Páscoa, título); None = a data não depende só da Páscoa (ver datas_tomo1)
 # Tomo II: do segundo domingo da Quaresma (35 dias antes da Páscoa) ao sábado da quarta semana.
 DIAS = {f'cuaresma-{n}-{SEMANA[d]}': (-35 + 7 * (n - 2) + d, f'{NOMES[d]} {ORDINAL[n]} de Cuaresma')
         for n in ORDINAL for d in range(7)}
@@ -46,6 +46,31 @@ TOMO4 = {
 }
 DIAS.update(TOMO4)
 
+# Tomo I: do Advento ao sábado da primeira semana da Quaresma.
+TOMO1 = {
+    'adviento-1': (None, 'Primer domingo de Adviento'),
+    'adviento-2': (None, 'Segundo domingo de Adviento'),
+    'adviento-3': (None, 'Tercer domingo de Adviento'),
+    'adviento-4': (None, 'Cuarto domingo de Adviento'),
+    'navidad-domingo': (None, 'Domingo entre Navidad y la Epifanía'),
+    'epifania-2': (None, 'Segundo domingo después de la Epifanía'),
+    'epifania-3': (None, 'Tercer domingo después de la Epifanía'),
+    'epifania-4': (None, 'Cuarto domingo después de la Epifanía'),
+    'epifania-5': (None, 'Quinto domingo después de la Epifanía'),
+    'epifania-6': (None, 'Sexto domingo después de la Epifanía'),
+    'septuagesima': (-63, 'Domingo de Septuagésima'),
+    'sexagesima': (-56, 'Domingo de Sexagésima'),
+    'quincuagesima': (-49, 'Domingo de Quincuagésima'),
+}
+DIAS.update(TOMO1)
+DIAS.update({
+    'ceniza-miercoles': (-46, 'Miércoles de Ceniza'),
+    'ceniza-jueves': (-45, 'Jueves después de Ceniza'),
+    'ceniza-viernes': (-44, 'Viernes después de Ceniza'),
+    'ceniza-sabado': (-43, 'Sábado después de Ceniza'),
+})
+DIAS.update({f'cuaresma-1-{SEMANA[d]}': (-42 + d, f'{NOMES[d]} primero de Cuaresma') for d in range(7)})
+
 
 def pascoa(ano):
     """Domingo de Páscoa no calendário gregoriano (algoritmo de Meeus)."""
@@ -57,14 +82,41 @@ def pascoa(ano):
     return dt.date(ano, mes, dia + 1)
 
 
+def datas_tomo1(ano):
+    """Datas, no ano civil, dos domingos do Advento, do Natal e depois da Epifania.
+
+    O domingo entre o Natal e a Epifania é o que cai de 26 a 31/12; se o Natal for domingo, o livro o põe em 30/12.
+    O primeiro depois da Epifania não entra: o livro o traz no volume de janeiro, dia 9. Só valem os que vêm antes
+    da Septuagésima (os que sobram passam para o fim de Pentecostes, e não estão aqui)."""
+    um = dt.timedelta(days=1)
+    natal = dt.date(ano, 12, 25)
+    quarto = natal - um * (natal.isoweekday() % 7 or 7)          # último domingo antes do Natal
+    datas = {f'adviento-{n}': quarto - um * 7 * (4 - n) for n in range(1, 5)}
+    datas['navidad-domingo'] = natal + um * (5 if natal.isoweekday() == 7 else 7 - natal.isoweekday())
+    reis = dt.date(ano, 1, 6)
+    primeiro = reis + um * (7 - reis.isoweekday() % 7)           # primeiro domingo depois de 6/1
+    for n in range(2, 7):
+        d = primeiro + um * 7 * (n - 1)
+        if d < pascoa(ano) - um * 63:
+            datas[f'epifania-{n}'] = d
+    return datas
+
+
+def datas(ano):
+    """{nome: data} de todos os dias móveis que caem neste ano."""
+    p = pascoa(ano)
+    return {**{k: p + dt.timedelta(days=d) for k, (d, _) in DIAS.items() if d is not None}, **datas_tomo1(ano)}
+
+
 def do_dia(data):
     """Nome do dia móvel que cai nesta data, ou None."""
-    dist = (data - pascoa(data.year)).days
-    return next((k for k, (d, _) in DIAS.items() if d == dist), None)
+    return next((k for k, d in datas(data.year).items() if d == data), None)
 
 
 def tempo(nome):
     """Época do ano, para a página do dia."""
+    if nome in TOMO1:
+        return 'Domingos del año'
     return 'Fiestas movibles' if nome in TOMO4 else 'Cuaresma'
 
 
@@ -74,7 +126,6 @@ def titulo(nome):
 
 if __name__ == '__main__':
     ano = int(sys.argv[1]) if len(sys.argv) > 1 else dt.date.today().year
-    p = pascoa(ano)
-    print('Páscoa:', p)
-    for k, (d, t) in DIAS.items():
-        print(p + dt.timedelta(days=d), k, '—', t)
+    print('Páscoa:', pascoa(ano))
+    for k, d in sorted(datas(ano).items(), key=lambda x: x[1]):
+        print(d, k, '—', titulo(k))

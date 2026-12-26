@@ -34,13 +34,26 @@ FORCAR = {'lucia': 'Lucía', 'jesus': 'Jesús', 'oton': 'Otón', 'si mismo': 's�
 VOG = {'a': 'á', 'e': 'é', 'i': 'í', 'o': 'ó', 'u': 'ú'}
 mudancas = {}
 
+def com_x(w):
+    """Nas Domínicas de 1847: esplicar, escelente, escitar -> explicar, excelente, excitar (só se a forma com x
+    existir e a com s não), para o dicionário reconhecer a palavra e acentuar certo."""
+    low = w.lower()
+    if not re.match('es[bcdfglmnpqrtv]', low): return w
+    novo = 'ex' + low[2:]
+    def melhor(v):
+        return max([z(v)] + [z(v[:i] + VOG[c] + v[i+1:]) for i, c in enumerate(v) if c in VOG])
+    return casar(w, novo) if melhor(novo) >= max(1.5, melhor(low) + 1) else w
+
 def acentuar(w):
+    w = com_x(w)
     low = w.lower()
     if low in ANTIGAS: return casar(w, ANTIGAS[low])
     if low in FORCAR: return casar(w, FORCAR[low])
     if low in MANTER or not re.fullmatch(r'[a-zñáéíóúü]+', low) or re.search('[áéíóú]', low): return w
     if re.search(r'[^áéíóú]*(ais|eis)$', low) and len(low) > 4 and low not in ('seis',):
         novo = re.sub(r'([ae])is$', lambda m: VOG[m[1]] + 'is', low)
+        if re.search(r'ie[sr]eis$', low): novo = re.sub(r'ie([sr])eis$', r'ié\1eis', low)   # hubieseis, pudiereis
+        elif low.endswith('iais') and z(low[:-4] + 'ía') >= 2: novo = low[:-4] + 'íais'       # habiais, querriais
         if w[0].islower() or z(novo) > 0:   # nome próprio (Gatinais) fica como está
             mudancas[w] = casar(w, novo); return mudancas[w]
         return w
@@ -99,11 +112,19 @@ def preparar(texto):
         p = re.sub(r'^(\d)\. ', lambda m: ORD[int(m[1]) - 1] + '. ', p)
         # reconstituições: palavra fica; lacuna vira fim de frase
         p = re.sub(r'\s*(?:para |de )?⟦…⟧\.?', '.', p).replace('⟦', '').replace('⟧', '')
+        p = re.sub(r'\bS(?:to)?\. (?=(?:To(?:m|r)|Domingo))', 'santo ', p)
+        p = re.sub(r'\bSto\. ', 'santo ', p)
+        p = re.sub(r'\bS\. (?=[A-ZÁÉÍÓÚ])', 'san ', p)
+        p = re.sub(r'(^|[.?!] )san(to)? ', lambda m: m[1] + 'San' + (m[2] or '') + ' ', p)
+        p = re.sub(r' ?\((?:[1-4]\. ?)?[A-Z][a-z]+\.? \d+\.?(?: [A-Z][a-z]+\.? \d+\.?)*\)', '', p)   # (Joan 1.) (1. Cor. 1.)
         p = re.sub(r'\bsi (mism[oa]s?)\b', r'sí \1', p)
         p = re.sub(r'[A-Za-zÁÉÍÓÚáéíóúÑñü]+', lambda m: acentuar(m[0]), p)
         p = p.replace('«', '"').replace('»', '"').replace('etc.', 'etcétera.')
         out.append(p)
-    return mas_acentuado('\n\n'.join(out))
+    t = '\n\n'.join(out)
+    t = re.sub(r'([aei])r[eé]mos\b', r'\1remos', t)                                        # ignorarémos
+    t = re.sub(r'([¿¡](?:[Pp]ero |[Yy] |[Aa] |[Hh]asta |[Dd]e |[Aa]h!? )*)([Cc])ua(nd|nt|l)', r'\1\2uá\3', t)
+    return mas_acentuado(t)
 
 
 duvidas = []

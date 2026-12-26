@@ -50,8 +50,16 @@ Referência de qualidade: `fiel/12-13.txt` e `textos/12-13.txt` (Santa Lucía), 
 
 ## Dias móveis (Domínicas): segundo episódio do dia
 Os textos de `fontes/moveis/` vêm das Domínicas do Croisset na tradução de D. José María Díaz Jiménez (Barcelona, Pons,
-1847), as mesmas publicadas na biblioteca (tomos II a IV; desde 20/12/2026, no lugar da tradução antiga de Castellot).
+1847), as mesmas publicadas na biblioteca (tomos I a IV; desde 20/12/2026, no lugar da tradução antiga de Castellot).
 Nesses dias saem **dois** episódios, o do santo (`textos/MM-DD.txt`) e o da festa móvel.
+- O tomo I (Advento ao sábado da 1ª semana da Quaresma) entrou em 26/12/2026: 24 textos em `fontes/moveis/` (`adviento-N`,
+  `navidad-domingo`, `epifania-N`, `septuagesima`, `sexagesima`, `quincuagesima`, `ceniza-*`, `cuaresma-1-*`), datas em
+  `moveis.datas_tomo1`. Linha 1 do fiel = "DIA DE DOMINGO." (até Quincuagésima) ou "DIA DE CUARESMA." Modelo:
+  `fiel/navidad-domingo.txt` e `textos/navidad-domingo.txt`. Imagens: …/biblioteca/dominicas-1-adviento-cuaresma/revisar/ .
+- O 1º domingo depois da Epifania não tem texto aqui: o livro o põe em 9/1 (`textos/01-09.txt`, "dominica infraoctava"). O
+  domingo entre 1 e 5/1 é "vacante" no livro. Nesses dias sai só o episódio do santo.
+- O preparar_fala.py troca a grafia de 1847 com s por x (esplicar→explicar), "S. Pablo"→"san Pablo", e tira as referências
+  entre parênteses. Latim no meio de um parágrafo espanhol continua tendo de sair à mão.
 - `python scripts/moveis.py 2027` mostra a data de cada dia. Ao preparar os textos da semana, conferir se há dias móveis
   nela e preparar também esses.
 - Texto de origem: `python scripts/extrair_dia.py cuaresma-2-domingo` (lê `fontes/moveis/`). Latim (em itálico) antes do
