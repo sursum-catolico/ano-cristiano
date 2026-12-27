@@ -1,4 +1,6 @@
 {
+ "01-01": "01-01-la-circuncision-de-nuestro-senor-jesucristo",
+ "01-02": "01-02-san-macario-de-alejandria",
  "12-13": "12-13-santa-lucia",
  "12-14": "12-14-san-juan-de-la-cruz",
  "12-15": "12-15-la-octava-de-la-inmaculada-concepcion-de-la-santisima-virgen",
@@ -17,5 +19,10 @@
  "12-28": "12-28-los-santos-inocentes",
  "12-29": "12-29-santo-tomas-cantuariense",
  "12-30": "12-30-san-sabino",
- "12-31": "12-31-san-silvestre"
+ "12-31": "12-31-san-silvestre",
+ "epifania-2": "epifania-2",
+ "navidad-domingo": "navidad-domingo",
+ "quincuagesima": "quincuagesima",
+ "septuagesima": "septuagesima",
+ "sexagesima": "sexagesima"
 }

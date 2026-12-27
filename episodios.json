@@ -698,5 +698,86 @@
    ]
   ],
   "versao": 1
+ },
+ {
+  "data": "2026-12-27",
+  "titulo": "27 de diciembre — San Juan, apóstol y Evangelista",
+  "url": "https://github.com/sursum-catolico/ano-cristiano/releases/download/episodios/2026-12-27.mp3",
+  "bytes": 16602218,
+  "duracao": 2072,
+  "capitulos": [
+   [
+    0.0,
+    "San Juan, apóstol y Evangelista"
+   ],
+   [
+    1219.68,
+    "Martirologio romano"
+   ],
+   [
+    1389.72,
+    "Nota"
+   ],
+   [
+    1403.91,
+    "Reflexiones"
+   ],
+   [
+    1615.59,
+    "Meditación — Sobre la fiesta de San Juan Evangelista"
+   ],
+   [
+    1623.5,
+    "Punto primero"
+   ],
+   [
+    1763.16,
+    "Punto segundo"
+   ],
+   [
+    1947.98,
+    "Jaculatorias"
+   ],
+   [
+    1961.54,
+    "Propósitos"
+   ]
+  ],
+  "versao": 1
+ },
+ {
+  "data": "2026-12-27",
+  "movel": "navidad-domingo",
+  "titulo": "Domingo entre Navidad y la Epifanía",
+  "url": "https://github.com/sursum-catolico/ano-cristiano/releases/download/episodios/2026-12-27-navidad-domingo.mp3",
+  "bytes": 18170892,
+  "duracao": 2268,
+  "capitulos": [
+   [
+    0.0,
+    "Domingo entre Navidad y la Epifanía"
+   ],
+   [
+    1309.6,
+    "Nota"
+   ],
+   [
+    1329.68,
+    "Reflexiones"
+   ],
+   [
+    1633.0,
+    "Meditación — De la voluntad que Dios tiene de salvar a todos los hombres"
+   ],
+   [
+    2083.22,
+    "Jaculatorias"
+   ],
+   [
+    2100.89,
+    "Propósitos"
+   ]
+  ],
+  "versao": 1
  }
 ]

@@ -16,6 +16,28 @@
     <itunes:type>episodic</itunes:type>
     <podcast:locked>yes</podcast:locked>
     <item>
+      <title>Domingo entre Navidad y la Epifanía</title>
+      <description><![CDATA[<p>Año Cristiano del P. Juan Croisset: historia del oficio, misa del día, meditación, jaculatorias y propósitos. Lectura en voz sintética.</p><p>00:00:00 Domingo entre Navidad y la Epifanía<br/>00:21:49 Nota<br/>00:22:09 Reflexiones<br/>00:27:13 Meditación — De la voluntad que Dios tiene de salvar a todos los hombres<br/>00:34:43 Jaculatorias<br/>00:35:00 Propósitos<br/></p><p><a href="https://sursum-catolico.github.io/ano-cristiano/dia/navidad-domingo/">Leer el texto del día</a></p>]]></description>
+      <enclosure url="https://github.com/sursum-catolico/ano-cristiano/releases/download/episodios/2026-12-27-navidad-domingo.mp3" length="18170892" type="audio/mpeg"/>
+      <guid isPermaLink="false">2026-12-27-navidad-domingo</guid>
+      <pubDate>Sun, 27 Dec 2026 05:30:00 -0300</pubDate>
+      <itunes:duration>00:37:48</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+      <podcast:transcript url="https://sursum-catolico.github.io/ano-cristiano/transcricoes/2026-12-27-navidad-domingo.vtt" type="text/vtt" language="es"/>
+      <podcast:chapters url="https://sursum-catolico.github.io/ano-cristiano/capitulos/2026-12-27-navidad-domingo.json" type="application/json+chapters"/>
+    </item>
+    <item>
+      <title>27 de diciembre — San Juan, apóstol y Evangelista</title>
+      <description><![CDATA[<p>Año Cristiano del P. Juan Croisset: vida del santo, misa del día, meditación, jaculatorias y propósitos. Lectura en voz sintética.</p><p>00:00:00 San Juan, apóstol y Evangelista<br/>00:20:19 Martirologio romano<br/>00:23:09 Nota<br/>00:23:23 Reflexiones<br/>00:26:55 Meditación — Sobre la fiesta de San Juan Evangelista<br/>00:27:03 Punto primero<br/>00:29:23 Punto segundo<br/>00:32:27 Jaculatorias<br/>00:32:41 Propósitos<br/></p><p><a href="https://sursum-catolico.github.io/ano-cristiano/dia/12-27-san-juan/">Leer el texto del día</a></p>]]></description>
+      <enclosure url="https://github.com/sursum-catolico/ano-cristiano/releases/download/episodios/2026-12-27.mp3" length="16602218" type="audio/mpeg"/>
+      <guid isPermaLink="false">2026-12-27</guid>
+      <pubDate>Sun, 27 Dec 2026 05:00:00 -0300</pubDate>
+      <itunes:duration>00:34:32</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+      <podcast:transcript url="https://sursum-catolico.github.io/ano-cristiano/transcricoes/2026-12-27.vtt" type="text/vtt" language="es"/>
+      <podcast:chapters url="https://sursum-catolico.github.io/ano-cristiano/capitulos/2026-12-27.json" type="application/json+chapters"/>
+    </item>
+    <item>
       <title>26 de diciembre — San Estéban, protomártir, o el primer mártir</title>
       <description><![CDATA[<p>Año Cristiano del P. Juan Croisset: vida del santo, misa del día, meditación, jaculatorias y propósitos. Lectura en voz sintética.</p><p>00:00:00 San Estéban, protomártir, o el primer mártir<br/>00:13:06 Martirologio romano<br/>00:16:47 Nota<br/>00:17:09 Reflexiones<br/>00:21:07 Meditación — Sobre la fiesta de San Estéban<br/>00:21:14 Punto primero<br/>00:23:31 Punto segundo<br/>00:26:05 Jaculatorias<br/>00:26:31 Propósitos<br/></p><p><a href="https://sursum-catolico.github.io/ano-cristiano/dia/12-26-san-esteban/">Leer el texto del día</a></p>]]></description>
       <enclosure url="https://github.com/sursum-catolico/ano-cristiano/releases/download/episodios/2026-12-26.mp3" length="13297100" type="audio/mpeg"/>
