@@ -16,6 +16,17 @@
     <itunes:type>episodic</itunes:type>
     <podcast:locked>yes</podcast:locked>
     <item>
+      <title>28 de diciembre — Los santos Inocentes</title>
+      <description><![CDATA[<p>Año Cristiano del P. Juan Croisset: vida del santo, misa del día, meditación, jaculatorias y propósitos. Lectura en voz sintética.</p><p>00:00:00 Los santos Inocentes<br/>00:13:10 Martirologio romano<br/>00:16:34 Nota<br/>00:17:02 Reflexiones<br/>00:20:31 Meditación — Sobre la fiesta de los santos Inocentes<br/>00:20:39 Punto primero<br/>00:22:41 Punto segundo<br/>00:25:41 Jaculatorias<br/>00:26:00 Propósitos<br/></p><p><a href="https://sursum-catolico.github.io/ano-cristiano/dia/12-28-los-santos-inocentes/">Leer el texto del día</a></p>]]></description>
+      <enclosure url="https://github.com/sursum-catolico/ano-cristiano/releases/download/episodios/2026-12-28.mp3" length="13160037" type="audio/mpeg"/>
+      <guid isPermaLink="false">2026-12-28</guid>
+      <pubDate>Mon, 28 Dec 2026 05:00:00 -0300</pubDate>
+      <itunes:duration>00:27:23</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+      <podcast:transcript url="https://sursum-catolico.github.io/ano-cristiano/transcricoes/2026-12-28.vtt" type="text/vtt" language="es"/>
+      <podcast:chapters url="https://sursum-catolico.github.io/ano-cristiano/capitulos/2026-12-28.json" type="application/json+chapters"/>
+    </item>
+    <item>
       <title>Domingo entre Navidad y la Epifanía</title>
       <description><![CDATA[<p>Año Cristiano del P. Juan Croisset: historia del oficio, misa del día, meditación, jaculatorias y propósitos. Lectura en voz sintética.</p><p>00:00:00 Domingo entre Navidad y la Epifanía<br/>00:21:49 Nota<br/>00:22:09 Reflexiones<br/>00:27:13 Meditación — De la voluntad que Dios tiene de salvar a todos los hombres<br/>00:34:43 Jaculatorias<br/>00:35:00 Propósitos<br/></p><p><a href="https://sursum-catolico.github.io/ano-cristiano/dia/navidad-domingo/">Leer el texto del día</a></p>]]></description>
       <enclosure url="https://github.com/sursum-catolico/ano-cristiano/releases/download/episodios/2026-12-27-navidad-domingo.mp3" length="18170892" type="audio/mpeg"/>
