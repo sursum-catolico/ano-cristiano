@@ -16,6 +16,17 @@
     <itunes:type>episodic</itunes:type>
     <podcast:locked>yes</podcast:locked>
     <item>
+      <title>30 de diciembre — San Sabino, obispo, y compañeros, mártires</title>
+      <description><![CDATA[<p>Año Cristiano del P. Juan Croisset: vida del santo, misa del día, meditación, jaculatorias y propósitos. Lectura en voz sintética.</p><p>00:00:00 San Sabino, obispo, y compañeros, mártires<br/>00:10:15 Nota<br/>00:10:33 Reflexiones<br/>00:15:00 Meditación — Del pesar que se debe tener al fin del año de haber empleado mal el tiempo<br/>00:15:10 Punto primero<br/>00:17:22 Punto segundo<br/>00:19:28 Jaculatorias<br/>00:19:58 Propósitos<br/>00:21:20 La traslación de Santiago<br/>00:38:25 Martirologio Romano<br/>00:42:30 Reflexiones<br/>00:48:03 Meditación — Sobre la veneración que se da a las reliquias de los santos<br/>00:48:12 Punto primero<br/>00:51:37 Punto segundo<br/>00:55:20 Jaculatorias<br/>00:55:45 Propósitos<br/></p><p><a href="https://sursum-catolico.github.io/ano-cristiano/dia/12-30-san-sabino/">Leer el texto del día</a></p>]]></description>
+      <enclosure url="https://github.com/sursum-catolico/ano-cristiano/releases/download/episodios/2026-12-30.mp3" length="28867133" type="audio/mpeg"/>
+      <guid isPermaLink="false">2026-12-30</guid>
+      <pubDate>Wed, 30 Dec 2026 05:00:00 -0300</pubDate>
+      <itunes:duration>01:00:04</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+      <podcast:transcript url="https://sursum-catolico.github.io/ano-cristiano/transcricoes/2026-12-30.vtt" type="text/vtt" language="es"/>
+      <podcast:chapters url="https://sursum-catolico.github.io/ano-cristiano/capitulos/2026-12-30.json" type="application/json+chapters"/>
+    </item>
+    <item>
       <title>29 de diciembre — Santo Tomás cantuariense, arzobispo y mártir</title>
       <description><![CDATA[<p>Año Cristiano del P. Juan Croisset: vida del santo, misa del día, meditación, jaculatorias y propósitos. Lectura en voz sintética.</p><p>00:00:00 Santo Tomás cantuariense, arzobispo y mártir<br/>00:28:02 Martirologio romano<br/>00:31:01 Nota<br/>00:31:28 Reflexiones<br/>00:34:42 Meditación — Sobre el fin del año<br/>00:34:49 Punto primero<br/>00:37:15 Punto Segundo<br/>00:40:50 Jaculatorias<br/>00:41:10 Propósitos<br/></p><p><a href="https://sursum-catolico.github.io/ano-cristiano/dia/12-29-santo-tomas-cantuariense/">Leer el texto del día</a></p>]]></description>
       <enclosure url="https://github.com/sursum-catolico/ano-cristiano/releases/download/episodios/2026-12-29.mp3" length="20836388" type="audio/mpeg"/>
