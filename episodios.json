@@ -945,5 +945,51 @@
    ]
   ],
   "versao": 1
+ },
+ {
+  "data": "2026-12-31",
+  "titulo": "31 de diciembre — San Silvestre, papa",
+  "url": "https://github.com/sursum-catolico/ano-cristiano/releases/download/episodios/2026-12-31.mp3",
+  "bytes": 13459346,
+  "duracao": 1680,
+  "capitulos": [
+   [
+    0.0,
+    "San Silvestre, papa"
+   ],
+   [
+    708.47,
+    "Martirologio romano"
+   ],
+   [
+    957.12,
+    "Nota"
+   ],
+   [
+    974.78,
+    "Reflexiones"
+   ],
+   [
+    1138.04,
+    "Meditación — Del consuelo que se tiene al fin del año de haber empleado bien el tiempo"
+   ],
+   [
+    1147.39,
+    "Punto primero"
+   ],
+   [
+    1280.01,
+    "Punto segundo"
+   ],
+   [
+    1444.99,
+    "Jaculatorias"
+   ],
+   [
+    1475.15,
+    "Propósitos"
+   ]
+  ],
+  "versao": 1
  }
 ]
