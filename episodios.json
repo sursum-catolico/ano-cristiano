@@ -991,5 +991,47 @@
    ]
   ],
   "versao": 1
+ },
+ {
+  "data": "2027-01-01",
+  "titulo": "1 de enero — La Circuncisión de nuestro Señor Jesucristo",
+  "url": "https://github.com/sursum-catolico/ano-cristiano/releases/download/episodios/2027-01-01.mp3",
+  "bytes": 13719694,
+  "duracao": 1712,
+  "capitulos": [
+   [
+    0.0,
+    "La Circuncisión de nuestro Señor Jesucristo"
+   ],
+   [
+    821.6,
+    "Martirologio romano"
+   ],
+   [
+    1071.77,
+    "Nota"
+   ],
+   [
+    1091.98,
+    "Reflexiones"
+   ],
+   [
+    1262.23,
+    "Meditación sobre el misterio de la Circuncisión — Punto primero"
+   ],
+   [
+    1421.83,
+    "Punto segundo"
+   ],
+   [
+    1587.16,
+    "Jaculatorias"
+   ],
+   [
+    1601.01,
+    "Propósitos"
+   ]
+  ],
+  "versao": 1
  }
 ]

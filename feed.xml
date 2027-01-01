@@ -16,6 +16,17 @@
     <itunes:type>episodic</itunes:type>
     <podcast:locked>yes</podcast:locked>
     <item>
+      <title>1 de enero — La Circuncisión de nuestro Señor Jesucristo</title>
+      <description><![CDATA[<p>Año Cristiano del P. Juan Croisset: vida del santo, misa del día, meditación, jaculatorias y propósitos. Lectura en voz sintética.</p><p>00:00:00 La Circuncisión de nuestro Señor Jesucristo<br/>00:13:41 Martirologio romano<br/>00:17:51 Nota<br/>00:18:11 Reflexiones<br/>00:21:02 Meditación sobre el misterio de la Circuncisión — Punto primero<br/>00:23:41 Punto segundo<br/>00:26:27 Jaculatorias<br/>00:26:41 Propósitos<br/></p><p><a href="https://sursum-catolico.github.io/ano-cristiano/dia/01-01-la-circuncision-de-nuestro-senor-jesucristo/">Leer el texto del día</a></p>]]></description>
+      <enclosure url="https://github.com/sursum-catolico/ano-cristiano/releases/download/episodios/2027-01-01.mp3" length="13719694" type="audio/mpeg"/>
+      <guid isPermaLink="false">2027-01-01</guid>
+      <pubDate>Fri, 01 Jan 2027 05:00:00 -0300</pubDate>
+      <itunes:duration>00:28:32</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+      <podcast:transcript url="https://sursum-catolico.github.io/ano-cristiano/transcricoes/2027-01-01.vtt" type="text/vtt" language="es"/>
+      <podcast:chapters url="https://sursum-catolico.github.io/ano-cristiano/capitulos/2027-01-01.json" type="application/json+chapters"/>
+    </item>
+    <item>
       <title>31 de diciembre — San Silvestre, papa</title>
       <description><![CDATA[<p>Año Cristiano del P. Juan Croisset: vida del santo, misa del día, meditación, jaculatorias y propósitos. Lectura en voz sintética.</p><p>00:00:00 San Silvestre, papa<br/>00:11:48 Martirologio romano<br/>00:15:57 Nota<br/>00:16:14 Reflexiones<br/>00:18:58 Meditación — Del consuelo que se tiene al fin del año de haber empleado bien el tiempo<br/>00:19:07 Punto primero<br/>00:21:20 Punto segundo<br/>00:24:04 Jaculatorias<br/>00:24:35 Propósitos<br/></p><p><a href="https://sursum-catolico.github.io/ano-cristiano/dia/12-31-san-silvestre/">Leer el texto del día</a></p>]]></description>
       <enclosure url="https://github.com/sursum-catolico/ano-cristiano/releases/download/episodios/2026-12-31.mp3" length="13459346" type="audio/mpeg"/>
