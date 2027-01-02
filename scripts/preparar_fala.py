@@ -29,7 +29,7 @@ FORCAR = {'lucia': 'Lucía', 'jesus': 'Jesús', 'oton': 'Otón', 'si mismo': 's�
           'sera': 'será', 'hara': 'hará', 'oid': 'oíd', 'pio': 'Pío', 'elias': 'Elías',
           'milan': 'Milán', 'pavia': 'Pavía', 'vivificame': 'vivifícame', 'convertis': 'convertís',
           'severisimo': 'severísimo', 'suspiraria': 'suspiraría', 'desvanecera': 'desvanecerá',
-          'servis': 'servís', 'vivis': 'vivís'}
+          'servis': 'servís', 'vivis': 'vivís', 'simeon': 'Simeón', 'antioco': 'Antíoco'}
 
 VOG = {'a': 'á', 'e': 'é', 'i': 'í', 'o': 'ó', 'u': 'ú'}
 mudancas = {}
