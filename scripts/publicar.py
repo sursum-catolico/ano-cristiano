@@ -25,9 +25,13 @@ REPO = os.environ.get('GITHUB_REPOSITORY', 'sursum-catolico/ano-cristiano')
 DONO, NOME = REPO.split('/')
 SITE = f'https://{DONO}.github.io/{NOME}'
 TAG = 'episodios'
-VOZ = 'es-AR-TomasNeural'              # voz de reserva (Microsoft, sem cota) e dos segundos episódios
-VOZ_CHIRP = 'es-US-Chirp3-HD-Algieba'  # voz dos episódios do santo (Google, chave no segredo GOOGLE_TTS_KEY)
+VOZ = 'es-AR-TomasNeural'              # voz de reserva (Microsoft, sem cota)
+VOZ_CHIRP = 'es-US-Chirp3-HD-Algieba'  # voz principal (Google, chave no segredo GOOGLE_TTS_KEY)
 LIMITE_CHIRP = 950_000                 # caracteres por mês; a cota grátis do Google é de 1 milhão e o excedente é COBRADO
+# Até 31/3/2027 o excedente sai dos créditos do teste gratuito do Google (acaba em 2/4/2027), sem cobrança, DESDE QUE a
+# conta não receba "Upgrade". Nesse prazo a Chirp lê também os segundos episódios (Quaresma), até este teto por mês.
+FIM_CREDITOS = '2027-03'               # último mês com o teto maior
+LIMITE_CREDITOS = 2_500_000
 TZ = ZoneInfo('America/Argentina/Buenos_Aires')
 MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto',
          'septiembre', 'octubre', 'noviembre', 'diciembre']
@@ -115,6 +119,14 @@ def mes_google():
     return dt.datetime.now(ZoneInfo('America/Los_Angeles')).strftime('%Y-%m')   # a cota vira no horário do Pacífico
 
 
+def com_creditos():
+    return mes_google() <= FIM_CREDITOS
+
+
+def limite_chirp():
+    return LIMITE_CREDITOS if com_creditos() else LIMITE_CHIRP
+
+
 def ler_uso():
     return json.load(open(USO, encoding='utf-8')) if os.path.exists(USO) else {}
 
@@ -122,17 +134,17 @@ def ler_uso():
 def somar_uso(n):
     """Anota os caracteres ANTES de cada pedido ao Google (os que falham contam também, por segurança)."""
     uso, mes = ler_uso(), mes_google()
-    if uso.get(mes, 0) + n > LIMITE_CHIRP:
+    if uso.get(mes, 0) + n > limite_chirp():
         raise FalhaChirp('limite mensal de caracteres')
     uso[mes] = uso.get(mes, 0) + n
     json.dump(uso, open(USO, 'w', encoding='utf-8'), indent=1)
 
 
 def escolher_voz(texto, movel=None):
-    """Chirp no episódio do santo, se houver chave e o episódio inteiro couber na cota do mês; senão, Tomás."""
-    if movel or not os.environ.get('GOOGLE_TTS_KEY', '').strip():
+    """Chirp, se houver chave e o episódio inteiro couber na cota do mês; senão, Tomás. Nos dias móveis, só até FIM_CREDITOS."""
+    if (movel and not com_creditos()) or not os.environ.get('GOOGLE_TTS_KEY', '').strip():
         return VOZ
-    if ler_uso().get(mes_google(), 0) + len(texto) * 1.1 > LIMITE_CHIRP:
+    if ler_uso().get(mes_google(), 0) + len(texto) * 1.1 > limite_chirp():
         print('  cota da Chirp no fim: este episódio sai com o Tomás')
         return VOZ
     return VOZ_CHIRP

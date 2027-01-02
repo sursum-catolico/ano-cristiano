@@ -14,10 +14,13 @@ lido dia a dia como podcast. Responda ao Fernando em português.
 - `dia/MM-DD-santo/` (uma página por dia, para os buscadores), `dias.json` (endereços fixos) e `sitemap.xml`
   são gerados por `scripts/paginas.py` junto com o feed. Não editar à mão; para refazer na hora:
   `python scripts/publicar.py --so-feed`.
-- **Voz** (Fernando escolheu em 01/01/2027): episódio do santo com a Google Chirp 3 HD `es-US-Chirp3-HD-Algieba`; segundos
-  episódios (dias móveis) com o Tomás (`es-AR-TomasNeural`). A cota grátis é de 1 milhão de caracteres/mês e o excedente é cobrado:
-  `uso_voz.json` conta os caracteres e, perto de 950 mil (`LIMITE_CHIRP` em `publicar.py`), ou se a Chirp falhar, o episódio sai
-  com o Tomás. A Chirp pula o fim das frases muito longas: `encurtar()` as divide só no áudio; não tirar. Não apagar `uso_voz.json` nem subir o limite sem o Fernando pedir. Refazer um episódio também gasta cota.
+- **Voz** (Fernando escolheu em 01/01/2027): Google Chirp 3 HD `es-US-Chirp3-HD-Algieba`; reserva, o Tomás (`es-AR-TomasNeural`).
+  - Até 31/3/2027, a Chirp lê todos os episódios, também os dos dias móveis, com teto de 2,5 milhões de caracteres/mês: o que
+    passa do milhão grátis sai dos créditos do teste gratuito do Google (acaba em 2/4/2027), sem cobrança se não houver "Upgrade".
+  - De 1/4/2027 em diante (automático): teto de 950 mil, dias móveis com o Tomás. Fim do teste sem Upgrade = a Chirp passa a
+    recusar e tudo sai com o Tomás. Fernando não quer gastar dinheiro: não fazer Upgrade nem subir os tetos sem ele pedir.
+  - `uso_voz.json` conta os caracteres do mês; não apagar. Refazer um episódio também gasta cota.
+  - A Chirp pula o fim das frases muito longas: `encurtar()` as divide só no áudio; não tirar.
 - O trabalho do Claude é só **preparar os textos** dos dias seguintes.
 
 ## Preparar os textos de um dia (repetir para cada dia pedido)
