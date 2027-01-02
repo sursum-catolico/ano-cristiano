@@ -138,10 +138,29 @@ def escolher_voz(texto, movel=None):
     return VOZ_CHIRP
 
 
+FRASE_CHIRP = 400   # acima de uns 600 caracteres sem ponto, a Chirp PULA o fim da frase sem avisar (visto em 01/01/2027)
+
+
+def encurtar(texto):
+    """Só para a Chirp: parte as frases longas, trocando por ponto o ; ou : (ou, na falta, a vírgula) mais central."""
+    def partir(frase):
+        if len(frase) <= FRASE_CHIRP:
+            return frase
+        for sinais in (';:', ','):
+            cortes = [m.start() for m in re.finditer(rf'[{sinais}]\s', frase)
+                      if 0.2 * len(frase) < m.start() < 0.8 * len(frase)]
+            if cortes:
+                c = min(cortes, key=lambda x: abs(x - len(frase) / 2))
+                resto = frase[c + 1:].lstrip()
+                return partir(frase[:c] + '.') + ' ' + partir(resto[0].upper() + resto[1:])
+        return frase
+    return ' '.join(partir(f) for f in re.split(r'(?<=[.?!])\s+', texto))
+
+
 def chirp(texto):
     """Devolve o som (amostras) de um trecho lido pela Chirp."""
     import numpy as np
-    corpo = {'input': {'text': texto}, 'voice': {'languageCode': VOZ_CHIRP[:5], 'name': VOZ_CHIRP},
+    corpo = {'input': {'text': encurtar(texto)}, 'voice': {'languageCode': VOZ_CHIRP[:5], 'name': VOZ_CHIRP},
              'audioConfig': {'audioEncoding': 'MP3', 'sampleRateHertz': TAXA, 'speakingRate': 0.95}}
     for tentativa in range(4):
         somar_uso(len(texto))
