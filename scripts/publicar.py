@@ -142,12 +142,13 @@ FRASE_CHIRP = 400   # acima de uns 600 caracteres sem ponto, a Chirp PULA o fim 
 
 
 def encurtar(texto):
-    """Só para a Chirp: parte as frases longas, trocando por ponto o ; ou : (ou, na falta, a vírgula) mais central."""
+    """Só para a Chirp: parte as frases longas, trocando por ponto o ; ou : mais central (na falta, a vírgula, de
+    preferência antes de conjunção ou preposição)."""
     def partir(frase):
         if len(frase) <= FRASE_CHIRP:
             return frase
-        for sinais in (';:', ','):
-            cortes = [m.start() for m in re.finditer(rf'[{sinais}]\s', frase)
+        for sinal in (r'[;:]\s', r',\s(?=(?:y|e|ni|o|que|pero|mas|porque|pues|cuando|donde|cuya|cuyo|sin|con|para|por|en|sobre)\s)', r',\s'):
+            cortes = [m.start() for m in re.finditer(sinal, frase)
                       if 0.2 * len(frase) < m.start() < 0.8 * len(frase)]
             if cortes:
                 c = min(cortes, key=lambda x: abs(x - len(frase) / 2))
