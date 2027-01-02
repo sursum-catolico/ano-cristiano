@@ -13,11 +13,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install edge-tts mutagen numpy && sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - run: pip install edge-tts mutagen numpy faster-whisper && sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
       - name: Gerar amostras
         env:
           GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
-        run: python teste/comparar.py
+        run: python teste/episodio.py
       - name: Guardar as amostras neste ramo
         run: |
           git config user.name "github-actions[bot]"
