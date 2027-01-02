@@ -1,0 +1,23 @@
+name: Teste de voz (não publica)
+on:
+  push:
+    branches: [teste-chirp]
+permissions:
+  contents: read
+jobs:
+  amostras:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install edge-tts mutagen numpy && sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - name: Gerar amostras
+        env:
+          GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
+        run: python teste/comparar.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: amostras-de-voz
+          path: amostras/
