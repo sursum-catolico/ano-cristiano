@@ -9,11 +9,15 @@ lido dia a dia como podcast. Responda ao Fernando em português.
 - `fiel/MM-DD.txt` — texto corrigido, ortografia de época, com o latim.
 - `textos/MM-DD.txt` — versão para a voz (sem latim, acentuação atual). **É o que vira áudio.**
 - O GitHub Actions (`.github/workflows/diario.yml`) roda todo dia ~05:17 de Buenos Aires: pega
-  `textos/` do dia, gera o MP3 com a voz es-AR-TomasNeural, sobe no release `episodios` e refaz
+  `textos/` do dia, gera o MP3 (voz abaixo), sobe no release `episodios` e refaz
   `feed.xml` e `index.html`. Nada disso precisa de ação do Claude.
 - `dia/MM-DD-santo/` (uma página por dia, para os buscadores), `dias.json` (endereços fixos) e `sitemap.xml`
   são gerados por `scripts/paginas.py` junto com o feed. Não editar à mão; para refazer na hora:
   `python scripts/publicar.py --so-feed`.
+- **Voz** (Fernando escolheu em 01/01/2027): episódio do santo com a Google Chirp 3 HD `es-US-Chirp3-HD-Algieba`; segundos
+  episódios (dias móveis) com o Tomás (`es-AR-TomasNeural`). A cota grátis é de 1 milhão de caracteres/mês e o excedente é cobrado:
+  `uso_voz.json` conta os caracteres e, perto de 950 mil (`LIMITE_CHIRP` em `publicar.py`), ou se a Chirp falhar, o episódio sai
+  com o Tomás. Não apagar `uso_voz.json` nem subir o limite sem o Fernando pedir. Refazer um episódio também gasta cota.
 - O trabalho do Claude é só **preparar os textos** dos dias seguintes.
 
 ## Preparar os textos de um dia (repetir para cada dia pedido)

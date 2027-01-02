@@ -1,4 +1,4 @@
-"""Publica o episódio do dia: gera o MP3 (voz es-AR-TomasNeural) com capítulos, a transcrição
+"""Publica o episódio do dia: gera o MP3 (voz Chirp 3 HD Algieba ou Tomás, ver escolher_voz) com capítulos, a transcrição
 (.vtt) e os capítulos (.json), sobe o MP3 para o release "episodios" e refaz feed.xml e index.html.
 
 Roda sozinho todo dia pelo GitHub Actions (.github/workflows/diario.yml).
@@ -14,7 +14,7 @@ episódio, além do episódio do santo.
 Em textos/MM-DD.txt, as linhas que começam com '# ' são títulos de seção: viram capítulos
 (não são lidas com o '#').
 """
-import asyncio, datetime as dt, html, json, os, re, subprocess, sys
+import asyncio, base64, datetime as dt, html, json, os, re, subprocess, sys, time, urllib.error, urllib.request
 from email.utils import format_datetime
 from zoneinfo import ZoneInfo
 
@@ -25,7 +25,9 @@ REPO = os.environ.get('GITHUB_REPOSITORY', 'sursum-catolico/ano-cristiano')
 DONO, NOME = REPO.split('/')
 SITE = f'https://{DONO}.github.io/{NOME}'
 TAG = 'episodios'
-VOZ = 'es-AR-TomasNeural'
+VOZ = 'es-AR-TomasNeural'              # voz de reserva (Microsoft, sem cota) e dos segundos episódios
+VOZ_CHIRP = 'es-US-Chirp3-HD-Algieba'  # voz dos episódios do santo (Google, chave no segredo GOOGLE_TTS_KEY)
+LIMITE_CHIRP = 950_000                 # caracteres por mês; a cota grátis do Google é de 1 milhão e o excedente é COBRADO
 TZ = ZoneInfo('America/Argentina/Buenos_Aires')
 MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto',
          'septiembre', 'octubre', 'noviembre', 'diciembre']
@@ -102,6 +104,108 @@ async def sintetizar(texto):
             await asyncio.sleep(5 * 2 ** tentativa)
 
 
+class FalhaChirp(Exception):
+    pass
+
+
+USO = os.path.join(RAIZ, 'uso_voz.json')
+
+
+def mes_google():
+    return dt.datetime.now(ZoneInfo('America/Los_Angeles')).strftime('%Y-%m')   # a cota vira no horário do Pacífico
+
+
+def ler_uso():
+    return json.load(open(USO, encoding='utf-8')) if os.path.exists(USO) else {}
+
+
+def somar_uso(n):
+    """Anota os caracteres ANTES de cada pedido ao Google (os que falham contam também, por segurança)."""
+    uso, mes = ler_uso(), mes_google()
+    if uso.get(mes, 0) + n > LIMITE_CHIRP:
+        raise FalhaChirp('limite mensal de caracteres')
+    uso[mes] = uso.get(mes, 0) + n
+    json.dump(uso, open(USO, 'w', encoding='utf-8'), indent=1)
+
+
+def escolher_voz(texto, movel=None):
+    """Chirp no episódio do santo, se houver chave e o episódio inteiro couber na cota do mês; senão, Tomás."""
+    if movel or not os.environ.get('GOOGLE_TTS_KEY', '').strip():
+        return VOZ
+    if ler_uso().get(mes_google(), 0) + len(texto) * 1.1 > LIMITE_CHIRP:
+        print('  cota da Chirp no fim: este episódio sai com o Tomás')
+        return VOZ
+    return VOZ_CHIRP
+
+
+def chirp(texto):
+    """Devolve o som (amostras) de um trecho lido pela Chirp."""
+    import numpy as np
+    corpo = {'input': {'text': texto}, 'voice': {'languageCode': VOZ_CHIRP[:5], 'name': VOZ_CHIRP},
+             'audioConfig': {'audioEncoding': 'MP3', 'sampleRateHertz': TAXA, 'speakingRate': 0.95}}
+    for tentativa in range(4):
+        somar_uso(len(texto))
+        req = urllib.request.Request('https://texttospeech.googleapis.com/v1/text:synthesize', json.dumps(corpo).encode(),
+                                     {'Content-Type': 'application/json',
+                                      'X-Goog-Api-Key': os.environ['GOOGLE_TTS_KEY'].strip()})
+        try:
+            with urllib.request.urlopen(req, timeout=180) as r:
+                som = decodificar(base64.b64decode(json.load(r)['audioContent']))
+            if len(som):
+                return som
+            erro = 'áudio vazio'
+        except urllib.error.HTTPError as e:
+            erro = f'{e.code}: {e.read().decode(errors="replace")[:300]}'
+            if e.code == 400:      # frase longa demais para a Chirp: lê em duas partes, cortando na pontuação do meio
+                cortes = [m.end() for m in re.finditer(r'[,;:.?!]\s', texto)]
+                if len(texto) < 200 or not cortes:
+                    raise FalhaChirp(erro)
+                print('  Chirp recusou um trecho de', len(texto), 'caracteres; dividindo:', erro[:160].replace('\n', ' '))
+                c = min(cortes, key=lambda x: abs(x - len(texto) / 2))
+                return np.concatenate([chirp(texto[:c].strip()), chirp(texto[c:].strip())])
+            if e.code not in (429, 500, 502, 503, 504):
+                raise FalhaChirp(erro)
+        except OSError as e:
+            erro = repr(e)[:200]
+        time.sleep(5 * 2 ** tentativa)
+    raise FalhaChirp(erro)
+
+
+def tempos_estimados(som, texto):
+    """A Chirp não diz quando começa cada frase: estima pelo tamanho do texto e ajusta ao silêncio mais próximo."""
+    import numpy as np
+    frases = [f for f in re.split(r'(?<=[.?!])\s+', texto) if f]
+    passo, dur = TAXA // 50, len(som) / TAXA
+    quadros = np.abs(som[:len(som) // passo * passo].astype('int32')).reshape(-1, passo).mean(axis=1) < 120
+    pausas, ini = [], None
+    for i, q in enumerate(list(quadros) + [False]):
+        if q and ini is None:
+            ini = i
+        elif not q and ini is not None:
+            if i - ini >= 8:
+                pausas.append((ini / 50, i / 50))
+            ini = None
+    saida, a, feito, total = [], 0.0, 0, sum(map(len, frases)) or 1
+    for k, f in enumerate(frases):
+        feito += len(f)
+        alvo = b = prox = dur * feito / total if k + 1 < len(frases) else dur
+        perto = [p for p in pausas if p[0] > a + 0.2 and abs(sum(p) / 2 - alvo) < 2.5] if k + 1 < len(frases) else []
+        if perto:
+            b, prox = max(perto, key=lambda p: (p[1] - p[0]) - 0.15 * abs(sum(p) / 2 - alvo))
+        saida.append((a, b, f))
+        a = prox
+    return saida
+
+
+def falar(texto, voz):
+    """Devolve (som, [(início s, fim s, frase)]) de um trecho, na voz pedida."""
+    if voz == VOZ_CHIRP:
+        som = chirp(texto)
+        return som, tempos_estimados(som, texto)
+    dados, frases = asyncio.run(sintetizar(texto))
+    return com_pausas(decodificar(dados), frases)
+
+
 def decodificar(mp3):
     import numpy as np
     cru = subprocess.run(['ffmpeg', '-v', 'error', '-i', 'pipe:0', '-f', 's16le', '-ac', '1', '-ar', str(TAXA), 'pipe:1'],
@@ -154,6 +258,16 @@ def chave_ep(e):
 
 
 def gerar_audio(data, texto, mp3, movel=None):
+    """Grava o MP3, a transcrição e os capítulos. Se a Chirp falhar no meio, refaz o episódio inteiro com o Tomás."""
+    voz = escolher_voz(texto, movel)
+    try:
+        return montar_audio(data, texto, mp3, movel, voz) + (voz,)
+    except FalhaChirp as erro:
+        print('::warning::A Chirp falhou, episódio com o Tomás:', str(erro).replace('\n', ' ')[:300])
+        return montar_audio(data, texto, mp3, movel, VOZ) + (VOZ,)
+
+
+def montar_audio(data, texto, mp3, movel, voz):
     import numpy as np
     quando = moveis.titulo(movel) if movel else f'{data.day} de {MESES[data.month - 1]}'
     abertura = f'Año Cristiano, del padre Juan Croisset. {quando}. {AVISO}'
@@ -165,8 +279,7 @@ def gerar_audio(data, texto, mp3, movel=None):
         capitulos.append({'startTime': round(n / TAXA, 2), 'title': titulo})
         for p in ps:
             for pedaco in pedacos(p):
-                dados, frases = asyncio.run(sintetizar(pedaco))
-                som, frases = com_pausas(decodificar(dados), frases)
+                som, frases = falar(pedaco, voz)
                 cues += [(n / TAXA + a, n / TAXA + b, f) for a, b, f in frases]
                 partes += [som, silencio(PAUSA_FRASE)]
                 n += len(som) + len(partes[-1])
@@ -225,7 +338,7 @@ def publicar_um(data, eps, refazer=False, movel=None):
     santo = paras[1].lstrip('# ').rstrip('.') if len(paras) > 1 else ''
 
     mp3 = f'/tmp/{chave}.mp3'
-    dur, capitulos = gerar_audio(data, texto, mp3, movel)
+    dur, capitulos, voz = gerar_audio(data, texto, mp3, movel)
     if sh('gh', 'release', 'view', TAG, check=False).returncode != 0:
         sh('gh', 'release', 'create', TAG, '--title', 'Episódios',
            '--notes', 'Arquivos de áudio do podcast. O feed é ' + SITE + '/feed.xml')
@@ -235,10 +348,10 @@ def publicar_um(data, eps, refazer=False, movel=None):
     eps.append({'data': data.isoformat(), **({'movel': movel} if movel else {}),
                 'titulo': moveis.titulo(movel) if movel else f'{data.day} de {MESES[data.month - 1]} — {santo}',
                 'url': f'https://github.com/{REPO}/releases/download/{TAG}/{chave}.mp3',
-                'bytes': os.path.getsize(mp3), 'duracao': dur,
+                'bytes': os.path.getsize(mp3), 'duracao': dur, 'voz': voz,
                 'capitulos': [[c['startTime'], c['title']] for c in capitulos],
                 'versao': ja[0].get('versao', 1) + 1 if ja else 1})
-    print(chave, 'publicado:', santo, f'({dur // 60} min, {len(capitulos)} capítulos)')
+    print(chave, 'publicado:', santo, f'({dur // 60} min, {len(capitulos)} capítulos, {voz})')
     return True
 
 
