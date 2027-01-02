@@ -1,9 +1,10 @@
 name: Teste de voz (não publica)
 on:
+  workflow_dispatch:
   push:
     branches: [teste-chirp]
 permissions:
-  contents: read
+  contents: write
 jobs:
   amostras:
     runs-on: ubuntu-latest
@@ -17,7 +18,10 @@ jobs:
         env:
           GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
         run: python teste/comparar.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: amostras-de-voz
-          path: amostras/
+      - name: Guardar as amostras neste ramo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f amostras
+          git diff --cached --quiet || git commit -m "Amostras de voz"
+          git push origin HEAD:teste-chirp
