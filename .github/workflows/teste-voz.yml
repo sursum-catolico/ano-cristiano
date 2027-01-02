@@ -19,9 +19,10 @@ jobs:
           GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
         run: python teste/episodio.py
       - name: Guardar as amostras neste ramo
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f amostras
+          git add -f amostras transcricoes/2027-01-02.vtt
           git diff --cached --quiet || git commit -m "Amostras de voz"
           git push origin HEAD:teste-chirp
