@@ -1033,5 +1033,56 @@
    ]
   ],
   "versao": 1
+ },
+ {
+  "data": "2027-01-02",
+  "titulo": "2 de enero — San Macario de Alejandría",
+  "url": "https://github.com/sursum-catolico/ano-cristiano/releases/download/episodios/2027-01-02.mp3",
+  "bytes": 13861245,
+  "duracao": 1730,
+  "voz": "es-US-Chirp3-HD-Algieba",
+  "capitulos": [
+   [
+    0.0,
+    "San Macario de Alejandría"
+   ],
+   [
+    462.64,
+    "San Isidoro, obispo y mártir"
+   ],
+   [
+    809.04,
+    "Martirologio romano"
+   ],
+   [
+    997.71,
+    "Nota"
+   ],
+   [
+    1017.11,
+    "Reflexiones"
+   ],
+   [
+    1224.31,
+    "Meditación — Sobre la renovación del año"
+   ],
+   [
+    1229.75,
+    "Punto primero"
+   ],
+   [
+    1412.9,
+    "Punto segundo"
+   ],
+   [
+    1608.61,
+    "Jaculatorias"
+   ],
+   [
+    1633.98,
+    "Propósitos"
+   ]
+  ],
+  "versao": 1
  }
 ]
