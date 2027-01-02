@@ -33,12 +33,13 @@ jobs:
       - name: Gerar e publicar
         env:
           GH_TOKEN: ${{ github.token }}
+          GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
         run: python scripts/publicar.py "${{ inputs.data }}"
       - name: Salvar feed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A episodios.json feed.xml index.html transcricoes capitulos dia dias.json sitemap.xml
+          git add -A uso_voz.json episodios.json feed.xml index.html transcricoes capitulos dia dias.json sitemap.xml
           git diff --cached --quiet || git commit -m "Episódio $(TZ=America/Argentina/Buenos_Aires date +%F)"
           git pull --rebase
           git push
