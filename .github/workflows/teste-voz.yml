@@ -17,7 +17,7 @@ jobs:
       - name: Gerar amostras
         env:
           GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
-        run: python teste/episodio.py
+        run: python teste/reconferir.py
       - name: Guardar as amostras neste ramo
         if: always()
         run: |
